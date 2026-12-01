@@ -4,7 +4,7 @@ import { EmailCapture } from "@/components/email-capture";
 import homeReel from "@/assets/home-reel.jpg";
 import trainingCover from "@/assets/training-vsl-cover.jpg";
 import communityPhoto from "@/assets/community-photo.jpg";
-import performanceWordmark from "@/assets/brand/ooo-performance-wordmark.png.asset.json";
+import performanceWordmark from "@/assets/brand/ooo-performance-shooting-drill-emblem.png.asset.json";
 
 const SITE_ORIGIN = "https://oooelitebasketballtraining.com";
 
@@ -108,8 +108,8 @@ function Index() {
             <img
               src={performanceWordmark.url}
               alt="OOO Performance"
-              width={1500}
-              height={171}
+              width={1512}
+              height={512}
               className="mt-7 h-auto w-full max-w-[520px]"
               decoding="async"
             />
