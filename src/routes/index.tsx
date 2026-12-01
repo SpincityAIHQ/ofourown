@@ -4,6 +4,7 @@ import { EmailCapture } from "@/components/email-capture";
 import homeReel from "@/assets/home-reel.jpg";
 import trainingCover from "@/assets/training-vsl-cover.jpg";
 import communityPhoto from "@/assets/community-photo.jpg";
+import performanceWordmark from "@/assets/brand/ooo-performance-wordmark.png.asset.json";
 
 const SITE_ORIGIN = "https://oooelitebasketballtraining.com";
 
@@ -104,6 +105,14 @@ function Index() {
               <span className="h-px w-9 bg-white/50" />
               Of Our Own. Built together.
             </p>
+            <img
+              src={performanceWordmark.url}
+              alt="OOO Performance"
+              width={1500}
+              height={171}
+              className="mt-7 h-auto w-full max-w-[520px]"
+              decoding="async"
+            />
             <h1 className="mt-8 max-w-xl text-[clamp(3.8rem,8vw,7.25rem)] font-semibold leading-[0.96] tracking-[-0.06em]">
               Build
               <br />
