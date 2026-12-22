@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getProductBySlug } from "@/lib/products.functions";
 import { Section, Eyebrow } from "@/components/section";
 import { Button } from "@/components/ui/button";
+import { BuyNowButton, BuyNowNotice } from "@/components/buy-now-button";
 import { useCart } from "@/lib/cart";
 
 const productQuery = (slug: string) =>
@@ -57,6 +58,7 @@ function ProductPage() {
   const needsSize = product ? /available sizes:/i.test(product.description ?? "") : false;
   const SIZES = ["S", "M", "L", "XL", "XXL"];
   const [size, setSize] = useState<string>("");
+  const [buyNowNoticeOpen, setBuyNowNoticeOpen] = useState(false);
 
   if (!product) return null;
 
@@ -126,19 +128,31 @@ function ProductPage() {
               </div>
             </div>
           ) : null}
-          <div className="mt-10">
-            {product.stripe_price_id ? (
-              <Button
-                onClick={addToCart}
-                className="h-12 rounded-none px-8 uppercase tracking-wider"
-              >
-                Add to cart
-              </Button>
-            ) : (
-              <Button disabled className="h-12 rounded-none px-8 uppercase tracking-wider">
-                Coming soon
-              </Button>
-            )}
+          <div className="mt-10 flex flex-col gap-3">
+            <div className="flex flex-wrap gap-3">
+              {product.stripe_price_id ? (
+                <Button
+                  onClick={addToCart}
+                  className="h-12 rounded-none px-8 uppercase tracking-wider"
+                >
+                  Add to cart
+                </Button>
+              ) : (
+                <Button disabled className="h-12 rounded-none px-8 uppercase tracking-wider">
+                  Coming soon
+                </Button>
+              )}
+              <BuyNowButton
+                productName={product.name}
+                size="detail"
+                noticeOpen={buyNowNoticeOpen}
+                noticeId="product-buy-now-notice"
+                onToggleNotice={() => setBuyNowNoticeOpen(true)}
+              />
+            </div>
+            {buyNowNoticeOpen ? (
+              <BuyNowNotice id="product-buy-now-notice" className="max-w-sm" />
+            ) : null}
           </div>
           <p className="mt-6 text-xs uppercase tracking-wider text-muted-foreground">
             <Link to="/shop" className="underline">← Back to shop</Link>

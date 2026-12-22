@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
+import { useState } from "react";
 import { listProducts } from "@/lib/products.functions";
 import { Section, Eyebrow } from "@/components/section";
 import { Button } from "@/components/ui/button";
+import { BuyNowButton, BuyNowNotice } from "@/components/buy-now-button";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 
@@ -11,7 +13,7 @@ const productsQuery = queryOptions({
   queryFn: () => listProducts(),
 });
 
-export const Route = createFileRoute("/shop")({
+export const Route = createFileRoute("/shop/")({
   head: () => ({
     meta: [
       { title: "Shop — Ben Gordon, NBA Veteran | OfOurOwn" },
@@ -36,6 +38,7 @@ function formatPrice(cents: number | null, currency: string) {
 function ShopPage() {
   const { data: products } = useSuspenseQuery(productsQuery);
   const { add } = useCart();
+  const [openNoticeIds, setOpenNoticeIds] = useState<Record<string, boolean>>({});
   return (
     <Section>
       <div className="max-w-3xl">
@@ -83,28 +86,43 @@ function ShopPage() {
                 <div className="mt-4 flex items-center justify-between">
                   <span className="text-sm">{formatPrice(p.price_cents, p.currency)}</span>
                 </div>
-                <div className="mt-4 flex gap-2">
-                  {p.stripe_price_id ? (
-                    <Button
-                      onClick={() => {
-                        add({
-                          slug: p.slug,
-                          name: p.name,
-                          price_cents: p.price_cents,
-                          currency: p.currency,
-                          image_url: p.image_url,
-                        });
-                        toast.success(`${p.name} added to cart`);
-                      }}
-                      className="h-10 flex-1 rounded-none text-xs uppercase tracking-wider"
-                    >
-                      Add to cart
-                    </Button>
-                  ) : (
-                    <Button disabled className="h-10 flex-1 rounded-none text-xs uppercase tracking-wider">
-                      Coming soon
-                    </Button>
-                  )}
+                <div className="mt-auto pt-4 flex flex-col gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    {p.stripe_price_id ? (
+                      <Button
+                        onClick={() => {
+                          add({
+                            slug: p.slug,
+                            name: p.name,
+                            price_cents: p.price_cents,
+                            currency: p.currency,
+                            image_url: p.image_url,
+                          });
+                          toast.success(`${p.name} added to cart`);
+                        }}
+                        className="h-10 flex-1 rounded-none text-xs uppercase tracking-wider"
+                      >
+                        Add to cart
+                      </Button>
+                    ) : (
+                      <Button disabled className="h-10 flex-1 rounded-none text-xs uppercase tracking-wider">
+                        Coming soon
+                      </Button>
+                    )}
+                    <BuyNowButton
+                      productName={p.name}
+                      size="card"
+                      noticeOpen={Boolean(openNoticeIds[p.id])}
+                      noticeId={`shop-buy-now-${p.id}`}
+                      onToggleNotice={() =>
+                        setOpenNoticeIds((prev) => ({ ...prev, [p.id]: true }))
+                      }
+                      className="flex-1"
+                    />
+                  </div>
+                  {openNoticeIds[p.id] ? (
+                    <BuyNowNotice id={`shop-buy-now-${p.id}`} />
+                  ) : null}
                 </div>
               </div>
             </div>

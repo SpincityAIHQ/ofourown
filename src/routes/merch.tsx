@@ -3,6 +3,7 @@ import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { PageHero, Section, Eyebrow } from "@/components/section";
 import { FadeIn } from "@/components/media";
+import { BuyNowButton } from "@/components/buy-now-button";
 import { listProducts } from "@/lib/products.functions";
 
 const MERCH_SLUGS = new Set([
@@ -61,30 +62,40 @@ function MerchPage() {
           <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
             {merch.map((p, i) => (
               <FadeIn key={p.id} delay={(i % 3) * 0.04} className="bg-background">
-                <Link
-                  to="/shop/$slug"
-                  params={{ slug: p.slug }}
-                  className="group flex h-full flex-col gap-4 p-6"
-                >
-                  <div className="aspect-square w-full overflow-hidden border border-border bg-muted">
-                    {p.image_url ? (
-                      <img
-                        src={p.image_url}
-                        alt={p.tagline ? `${p.name} — ${p.tagline}` : p.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition group-hover:opacity-90"
-                      />
+                <div className="flex h-full flex-col gap-4 p-6">
+                  <Link
+                    to="/shop/$slug"
+                    params={{ slug: p.slug }}
+                    className="group flex flex-1 flex-col gap-4"
+                  >
+                    <div className="aspect-square w-full overflow-hidden border border-border bg-muted">
+                      {p.image_url ? (
+                        <img
+                          src={p.image_url}
+                          alt={p.tagline ? `${p.name} — ${p.tagline}` : p.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition group-hover:opacity-90"
+                        />
+                      ) : null}
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="font-display text-xl font-semibold">{p.name}</p>
+                      <p className="text-sm text-muted-foreground">{formatPrice(p.price_cents, p.currency)}</p>
+                    </div>
+                    {p.tagline ? (
+                      <p className="text-sm text-muted-foreground">{p.tagline}</p>
                     ) : null}
+                  </Link>
+                  <div className="pt-2">
+                    <BuyNowButton
+                      productName={p.name}
+                      size="card"
+                      prominence="primary"
+                      className="w-full"
+                    />
                   </div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className="font-display text-xl font-semibold">{p.name}</p>
-                    <p className="text-sm text-muted-foreground">{formatPrice(p.price_cents, p.currency)}</p>
-                  </div>
-                  {p.tagline ? (
-                    <p className="text-sm text-muted-foreground">{p.tagline}</p>
-                  ) : null}
-                </Link>
+                </div>
               </FadeIn>
             ))}
           </div>
