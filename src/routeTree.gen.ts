@@ -30,7 +30,6 @@ import { Route as MerchRouteImport } from './routes/merch'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as PhilosophyRouteImport } from './routes/philosophy'
 import { Route as ProgramsRouteImport } from './routes/programs'
-import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as SupplementsRouteImport } from './routes/supplements'
@@ -42,6 +41,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as EliteIndexRouteImport } from './routes/elite.index'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedEliteSubscribeRouteImport } from './routes/_authenticated/elite.subscribe'
@@ -157,11 +157,6 @@ const ProgramsRoute = ProgramsRouteImport.update({
   path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SpeakingRoute = SpeakingRouteImport.update({
   id: '/speaking',
   path: '/speaking',
@@ -219,10 +214,15 @@ const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   path: '/email/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopSlugRoute = ShopSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ShopRoute,
+  id: '/shop/$slug',
+  path: '/shop/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
@@ -296,7 +296,6 @@ export interface FileRoutesByFullPath {
   '/music': typeof MusicRoute
   '/philosophy': typeof PhilosophyRoute
   '/programs': typeof ProgramsRoute
-  '/shop': typeof ShopRouteWithChildren
   '/speaking': typeof SpeakingRoute
   '/success': typeof SuccessRoute
   '/supplements': typeof SupplementsRoute
@@ -309,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/elite/': typeof EliteIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/elite/subscribe': typeof AuthenticatedEliteSubscribeRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
@@ -340,7 +340,6 @@ export interface FileRoutesByTo {
   '/music': typeof MusicRoute
   '/philosophy': typeof PhilosophyRoute
   '/programs': typeof ProgramsRoute
-  '/shop': typeof ShopRouteWithChildren
   '/speaking': typeof SpeakingRoute
   '/success': typeof SuccessRoute
   '/supplements': typeof SupplementsRoute
@@ -353,6 +352,7 @@ export interface FileRoutesByTo {
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/elite': typeof EliteIndexRoute
+  '/shop': typeof ShopIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/elite/subscribe': typeof AuthenticatedEliteSubscribeRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
@@ -386,7 +386,6 @@ export interface FileRoutesById {
   '/music': typeof MusicRoute
   '/philosophy': typeof PhilosophyRoute
   '/programs': typeof ProgramsRoute
-  '/shop': typeof ShopRouteWithChildren
   '/speaking': typeof SpeakingRoute
   '/success': typeof SuccessRoute
   '/supplements': typeof SupplementsRoute
@@ -399,6 +398,7 @@ export interface FileRoutesById {
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/elite/': typeof EliteIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/elite/subscribe': typeof AuthenticatedEliteSubscribeRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
@@ -432,7 +432,6 @@ export interface FileRouteTypes {
     | '/music'
     | '/philosophy'
     | '/programs'
-    | '/shop'
     | '/speaking'
     | '/success'
     | '/supplements'
@@ -445,6 +444,7 @@ export interface FileRouteTypes {
     | '/email/unsubscribe'
     | '/shop/$slug'
     | '/elite/'
+    | '/shop/'
     | '/.mcp/invoke-tool/$tool'
     | '/elite/subscribe'
     | '/api/public/stripe-webhook'
@@ -476,7 +476,6 @@ export interface FileRouteTypes {
     | '/music'
     | '/philosophy'
     | '/programs'
-    | '/shop'
     | '/speaking'
     | '/success'
     | '/supplements'
@@ -489,6 +488,7 @@ export interface FileRouteTypes {
     | '/email/unsubscribe'
     | '/shop/$slug'
     | '/elite'
+    | '/shop'
     | '/.mcp/invoke-tool/$tool'
     | '/elite/subscribe'
     | '/api/public/stripe-webhook'
@@ -521,7 +521,6 @@ export interface FileRouteTypes {
     | '/music'
     | '/philosophy'
     | '/programs'
-    | '/shop'
     | '/speaking'
     | '/success'
     | '/supplements'
@@ -534,6 +533,7 @@ export interface FileRouteTypes {
     | '/email/unsubscribe'
     | '/shop/$slug'
     | '/elite/'
+    | '/shop/'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/elite/subscribe'
     | '/api/public/stripe-webhook'
@@ -567,7 +567,6 @@ export interface RootRouteChildren {
   MusicRoute: typeof MusicRoute
   PhilosophyRoute: typeof PhilosophyRoute
   ProgramsRoute: typeof ProgramsRoute
-  ShopRoute: typeof ShopRouteWithChildren
   SpeakingRoute: typeof SpeakingRoute
   SuccessRoute: typeof SuccessRoute
   SupplementsRoute: typeof SupplementsRoute
@@ -578,7 +577,9 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiChatRoute: typeof ApiChatRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
+  ShopSlugRoute: typeof ShopSlugRoute
   EliteIndexRoute: typeof EliteIndexRoute
+  ShopIndexRoute: typeof ShopIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
   EliteLearnLessonRoute: typeof EliteLearnLessonRoute
@@ -738,13 +739,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/speaking': {
       id: '/speaking'
       path: '/speaking'
@@ -822,12 +816,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmailUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop/': {
+      id: '/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/$slug': {
       id: '/shop/$slug'
-      path: '/$slug'
+      path: '/shop/$slug'
       fullPath: '/shop/$slug'
       preLoaderRoute: typeof ShopSlugRouteImport
-      parentRoute: typeof ShopRoute
+      parentRoute: typeof rootRouteImport
     }
     '/.mcp/invoke-tool/$tool': {
       id: '/.mcp/invoke-tool/$tool'
@@ -906,16 +907,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface ShopRouteChildren {
-  ShopSlugRoute: typeof ShopSlugRoute
-}
-
-const ShopRouteChildren: ShopRouteChildren = {
-  ShopSlugRoute: ShopSlugRoute,
-}
-
-const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -938,7 +929,6 @@ const rootRouteChildren: RootRouteChildren = {
   MusicRoute: MusicRoute,
   PhilosophyRoute: PhilosophyRoute,
   ProgramsRoute: ProgramsRoute,
-  ShopRoute: ShopRouteWithChildren,
   SpeakingRoute: SpeakingRoute,
   SuccessRoute: SuccessRoute,
   SupplementsRoute: SupplementsRoute,
@@ -950,7 +940,9 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiChatRoute: ApiChatRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
+  ShopSlugRoute: ShopSlugRoute,
   EliteIndexRoute: EliteIndexRoute,
+  ShopIndexRoute: ShopIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
   EliteLearnLessonRoute: EliteLearnLessonRoute,
